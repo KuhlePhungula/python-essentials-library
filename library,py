@@ -9,7 +9,18 @@ def most_borrowed(books):
  ...
 # Asks for a number of copies, validates with try-except, returns int or None
 def read_valid_copies():
- ...
+   copies = input("Enter number of copies: ")
+   try:
+    copies = int(copies)
+    if copies <= 0:
+     print("Invalid number of copies.")
+     return None
+    else: 
+     return copies
+   except ValueError:
+    print("Invalid number of copies.")
+    return None
+
  # Adds a new book OR adds copies to an existing title by the same author
 def add_book(books):
  ...
