@@ -3,7 +3,13 @@
 
 # Returns (total_copies, copies_available) across the whole library as a tuple
 def library_totals(books):
- ...
+    total_copies = 0
+    copies_available = 0
+    for book_id in books:
+     total_copies += books[book_id]["total_copies"]
+     copies_available += books[book_id]["copies_available"]
+    return (total_copies, copies_available)
+    
 # Returns the book ID of the most-borrowed book, or None if no books
 def most_borrowed(books):
  ...
@@ -39,7 +45,8 @@ def add_book(books):
    
    for book_id in books:
     if books[book_id]["title"].lower() == title.lower() and books[book_id]["author"].lower() == author.lower():
-     books[book_id]["copies"] += copies
+     books[book_id]["total_copies"] += copies
+     books[book_id]["copies_available"] += copies
      print(copies, "added to,", book_id, ":", books[book_id]["title"])
      return books
     
