@@ -23,7 +23,32 @@ def read_valid_copies():
 
  # Adds a new book OR adds copies to an existing title by the same author
 def add_book(books):
- ...
+   global next_book_number
+   title = input("Enter book title: ").strip()
+   author = input("Enter book author: ").strip()
+   if title == " ":
+    print("Title cannot be blank.")
+    return books
+   if author == " ":
+    print("Author cannot be blank.")
+   copies = read_valid_copies()
+   if copies is None:
+    print("Book not added.")
+    return books
+
+   
+   for book_id in books:
+    if books[book_id]["title"].lower() == title.lower() and books[book_id]["author"].lower() == author.lower():
+     books[book_id]["copies"] += copies
+     print(copies, "added to,", book_id, ":", books[book_id]["title"])
+     return books
+    
+   book_id = "B" + str(next_book_number)
+   next_book_number += 1
+   books[book_id] = {"title": title, "author": author, "total_copies": copies, "copies_available": copies}
+   print(book_id, "added:", title, "by", author, "-", copies, "copies")
+   return books 
+   
 # Registers a new member with an empty borrowed list
 def register_member(members):
  ...
