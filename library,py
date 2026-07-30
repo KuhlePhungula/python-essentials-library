@@ -12,7 +12,15 @@ def library_totals(books):
     
 # Returns the book ID of the most-borrowed book, or None if no books
 def most_borrowed(books):
- ...
+    most_id = None
+    most_out = None
+    for book_id in books:
+      borrowed_out = books[book_id]["total_copies"] - books[book_id]["copies_available"]
+      if most_out is None or borrowed_out > most_out:
+        most_out = borrowed_out
+        most_id = book_id
+    return most_id
+
 # Asks for a number of copies, validates with try-except, returns int or None
 def read_valid_copies():
    copies = input("Enter number of copies: ")
@@ -134,7 +142,7 @@ def member_summary(books, members):
       titles.append(books[book_id]["titles"])
 
     print(member_id, ":", members[member_id]["name"], "has borrowed the following books: ", titles)
-    
+
 # Prints the whole-library report
 def library_report(books, members):
  ...
