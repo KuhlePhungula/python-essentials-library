@@ -154,7 +154,22 @@ def member_summary(books, members):
 
 # Prints the whole-library report
 def library_report(books, members):
- ...
+    print("Library Report")
+    print("Total books: ", len(books))
+
+    total, available = library_totals(books)
+    print("Total copies: ", total)
+    print("Copies currently available: ", available)
+    print("Copies currently borrwowed: ", total - available)
+    
+    top_book = most_borrowed(books)
+    if top_book is None:
+      print("No top books yet.")
+    else:
+      print("Most borrowed book: ", top_book)
+
+    print("Total members: ", len(members))
+    
  # ---- main program ----
 books = {}
 members = {}
