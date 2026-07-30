@@ -81,6 +81,10 @@ def borrow_book(books, members):
       print("Boook not found.")
       return books, members 
 
+    if len(members[member_id]["borrowed_books"]) >= 3:
+      print(member_id, ":", members[member_id]["name"], "has reached the borrow limit.")
+      return books, members 
+
     if books[book_id]["copies_available"] == 0:
       print("No copies of", books[book_id]["title"], "are available at the moment.")
       return books, members
@@ -98,17 +102,17 @@ def borrow_book(books, members):
 def return_book(books, members):
     member_id = input("Enter member ID: ").strip()
     if member_id not in members:
-          print("Member not found.")
-          return books, members 
+        print("Member not found.")
+        return books, members 
     
     book_id = input("Enter book ID: ").strip()
     if book_id not in books:
-          print("Boook not found.")
-          return books, members
+        print("Boook not found.")
+        return books, members
     
     if book_id not in members[member_id]["borrowed_books"]:
-          print(member_id, ":", members[member_id]["name"], "has not borrowed", books[book_id]["title"])
-          return books, members 
+        print(member_id, ":", members[member_id]["name"], "has not borrowed", books[book_id]["title"])
+        return books, members 
     
     books[book_id]["copies_available"] += 1
     members[member_id]["borrow_books"].remove(book_id)
@@ -120,7 +124,17 @@ def search_catalogue(books):
  ...
 # Prints one member with the TITLES of their borrowed books
 def member_summary(books, members):
- ...
+    member_id = input("Enter member ID: ").strip()
+    if member_id not in members:
+     print("Member not found.")
+     return 
+
+    titles = []
+    for book_id in members[member_id]["borrowed_books"]:
+      titles.append(books[book_id]["titles"])
+
+    print(member_id, ":", members[member_id]["name"], "has borrowed the following books: ", titles)
+    
 # Prints the whole-library report
 def library_report(books, members):
  ...
