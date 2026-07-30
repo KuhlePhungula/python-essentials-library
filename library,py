@@ -129,7 +129,16 @@ def return_book(books, members):
 
 # Case-insensitive keyword search over titles
 def search_catalogue(books):
- ...
+    keyword = input("Enter a keyword: ").strip()
+    found = False
+    for book_id in books:
+      if keyword.lower() in books[book_id]["title"].lower():
+        print(book_id, ":", books[book_id]["title"], "by", books[book_id]["author"], "has", books[book_id]["copies_available"], "of", books[book_id]["total_copies"], "copies available,")
+        found = True
+    if not found:
+      print("No books matched that keyword.")
+
+      
 # Prints one member with the TITLES of their borrowed books
 def member_summary(books, members):
     member_id = input("Enter member ID: ").strip()
