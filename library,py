@@ -169,7 +169,7 @@ def library_report(books, members):
       print("Most borrowed book: ", top_book)
 
     print("Total members: ", len(members))
-    
+
  # ---- main program ----
 books = {}
 members = {}
@@ -190,19 +190,19 @@ while True:
     choice = input("Welcome to the library. Choose an option (1-8): ")
 
     if choice == "1":
-     print("Coming soon.")
+     books = add_book(books)
     elif choice == "2":
-     print("Coming soon.")
+     members = register_member(members)
     elif choice == "3":
-     print("Coming soon.")
+     books, members = borrow_book(books, members)
     elif choice == "4":
-     print("Coming soon.")
+     books, members = return_book(books. members)
     elif choice == "5":
-     print("Coming soon.")
+     search_catalogue(books)
     elif choice == "6":
-     print("Coming soon.")
+     member_summary(books, members)
     elif choice == "7":
-     print("Coming soon.")
+     library_report(books, members)
     elif choice == "8":
      print("Library closed. Goodbye.")
      break
